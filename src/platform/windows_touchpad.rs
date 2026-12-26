@@ -584,7 +584,7 @@ fn mean_value(data: &[HIDP_DATA], items: &[(u16, u16)]) -> Option<f64> {
             count += 1;
         }
     }
-    (count > 0).then(|| sum / count as f64)
+    (count > 0).then_some(sum / count as f64)
 }
 
 /// Whether any attached raw-input HID device is a Precision Touchpad. Used
