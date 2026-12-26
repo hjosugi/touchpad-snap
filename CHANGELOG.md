@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.1-alpha.1] - 2026-12-26
+
+### Changed
+
+- Sign the settings app on Windows and include AUR metadata in the release artifact.
+- Harden recording, packaging checks and GUI capture.
+- Nix: wrap the settings app with the libraries it loads at run time.
+- Prepare the AUR, winget, Scoop and GNOME extension submissions.
+
 ## [0.7.0] - 2026-11-25
 
 ### Added

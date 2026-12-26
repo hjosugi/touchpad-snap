@@ -135,12 +135,17 @@ jobs:
             gh release upload "$TAG" dist/* --clobber
             gh release edit "$TAG" --notes-file notes.md
           else
-            gh release create "$TAG" dist/* --title "touchpad-snap $TAG" --notes-file notes.md --verify-tag
+            # A suffixed tag is a pre-release and must not become "latest".
+            flags=()
+            case "$TAG" in *-*) flags=(--prerelease --latest=false) ;; esac
+            gh release create "$TAG" dist/* "${flags[@]}" --title "touchpad-snap $TAG" --notes-file notes.md --verify-tag
           fi
 
   packaging:
     name: Package manifests (AUR, winget, Scoop)
     needs: [publish]
+    # Package managers only carry stable versions.
+    if: ${{ !contains(inputs.tag || github.ref_name, '-') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
